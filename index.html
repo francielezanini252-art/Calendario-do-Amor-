@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendário do Amor 💖</title>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffd6e0, #fff1f5);
+  text-align: center;
+  padding: 20px;
+}
+
+h1 { color: #d6336c; }
+
+.sub {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* Calendário */
+.calendario {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 380px;
+  margin: auto;
+}
+
+.dia {
+  background: #ff85a2;
+  color: white;
+  padding: 18px;
+  border-radius: 15px;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.dia.ativo {
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.dia.ativo:hover {
+  transform: scale(1.08);
+}
+
+.dia.bloqueado {
+  background: #f3b6c5;
+  opacity: 0.5;
+}
+
+.aniversario {
+  background: #ff3d68;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+}
+
+.modal-conteudo {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 320px;
+  margin: 120px auto;
+}
+
+button {
+  background: #ff5c8a;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  margin-top: 15px;
+}
+
+/* Tela surpresa */
+.surpresa {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ff5c8a, #ff85a2);
+  color: white;
+  padding: 30px;
+}
+
+/* Corações */
+.coracao {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: subir 6s linear infinite;
+}
+
+@keyframes subir {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Calendário do Amor</h1>
+<p class="sub">Janeiro – Um pedacinho do meu amor por dia</p>
+
+<div class="calendario" id="calendario"></div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-conteudo">
+    <p id="texto"></p>
+    <button onclick="fechar()">Fechar 💕</button>
+  </div>
+</div>
+
+<!-- Surpresa -->
+<div class="surpresa" id="surpresa">
+  <h2>🎉 Feliz Aniversário, Meu Amor! 🎉</h2>
+  <p style="margin-top:20px;">
+    Que sua vida seja leve, cheia de amor e sonhos realizados.<br>
+    Obrigada por existir. 💖
+  </p>
+  <button onclick="fecharSurpresa()">Te amo 💕</button>
+</div>
+
+<audio id="musica" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/27/audio_9e1d0c77c5.mp3">
+</audio>
+
+<script>
+const inicio = 2; // COMEÇA NO DIA 02
+const fim = 21;
+
+const frases = [
+"Desde o primeiro dia, escolher você foi a melhor decisão da minha vida.",
+"Seu sorriso é meu lugar seguro.",
+"Eu admiro sua força, mesmo nos dias em que você acha que não tem.",
+"Obrigado por ser exatamente quem você é comigo.",
+"Amar você é fácil, leve e verdadeiro.",
+"Você me inspira a ser melhor todos os dias.",
+"Seu abraço cura qualquer dia difícil.",
+"Eu amo a forma como você cuida de mim, mesmo nos pequenos detalhes.",
+"Ter você ao meu lado faz tudo valer a pena.",
+"Sua presença transforma qualquer lugar em lar.",
+"Eu admiro o homem que você é e o que ainda está se tornando.",
+"Meu coração é seu, todos os dias.",
+"Obrigada por me fazer rir, mesmo quando eu não quero.",
+"Com você, eu aprendi o que é amor de verdade.",
+"Seu jeito é meu jeito favorito.",
+"Eu confio em você de olhos fechados.",
+"Você é meu melhor amigo e meu grande amor.",
+"A vida é muito melhor porque eu tenho você.",
+"Eu admiro seu caráter, sua dedicação e seu coração.",
+"Amanhã é seu dia, mas o presente é meu por ter você.",
+"🎉 Feliz vida, meu amor. Que eu continue sendo seu lar, seu apoio e seu amor em todos os anos que virão. 💖"
+];
+
+const calendario = document.getElementById('calendario');
+const musica = document.getElementById('musica');
+
+for (let dia = 1; dia <= fim; dia++) {
+  const d = document.createElement('div');
+  d.className = 'dia';
+  d.textContent = dia;
+
+  if (dia >= inicio) {
+    d.classList.add('ativo');
+    if (dia === 21) d.classList.add('aniversario');
+    d.onclick = () => abrirDia(dia);
+  } else {
+    d.classList.add('bloqueado');
+  }
+
+  calendario.appendChild(d);
+}
+
+function abrirDia(dia) {
+  musica.play();
+  criarCoracoes();
+
+  if (dia === 21) {
+    surpresa.style.display = 'block';
+  } else {
+    texto.textContent = frases[dia - 1];
+    modal.style.display = 'block';
+  }
+}
+
+function fechar() { modal.style.display = 'none'; }
+function fecharSurpresa() { surpresa.style.display = 'none'; }
+
+function criarCoracoes() {
+  for (let i = 0; i < 5; i++) {
+    const c = document.createElement('div');
+    c.className = 'coracao';
+    c.textContent = '💖';
+    c.style.left = Math.random() * 100 + 'vw';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 6000);
+  }
+}
+</script>
+
+</body>
+</html>
